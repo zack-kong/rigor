@@ -52,7 +52,7 @@ Get-ChildItem rigor\plugins\rigor\skills | % { New-Item -ItemType Junction -Path
 
 智能体会先回四行（目标、完成标准、证据、哪些地方会停下来问你），然后直接开工。四行不对就当场纠正，对了就让它跑。
 
-建议读一遍 [docs/for-humans.md](docs/for-humans.md)。它讲的是你这一半该怎么做：怎么提要求，哪些话不要写，过夜运行前要准备什么，回来之后怎么看结果。
+建议读一遍 [docs/for-humans.zh-CN.md](docs/for-humans.zh-CN.md)。它讲的是你这一半该怎么做：怎么提要求，哪些话不要写，过夜运行前要准备什么，回来之后怎么看结果。
 
 ## 技能
 

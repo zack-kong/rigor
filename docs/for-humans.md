@@ -1,5 +1,7 @@
 # Your side of the work
 
+[中文版](for-humans.zh-CN.md)
+
 The skills change what the agent does. This page is about what you do. The short version: give the goal and your taste, check evidence, and stop writing process.
 
 ## Asking
