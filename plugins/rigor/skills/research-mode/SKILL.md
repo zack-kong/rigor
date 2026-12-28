@@ -1,6 +1,6 @@
 ---
 name: research-mode
-description: Outcome-first working mode for research and the code behind it, namely experiments, simulations, model training and evaluation, data analysis, benchmarks, literature checks and long unattended runs. Use it for any task that is more than a quick lookup and whose result will be trusted later (a number, a figure, a claim, a script someone reruns), when the user states a goal and wants it driven to done, hands over a long run, or says research mode. The user supplies the goal and the taste; this mode supplies the process, the checks and the evidence.
+description: Use this skill first, before any other work, for every research task and every change to research code. That covers running or comparing experiments, evaluating a model or a method, reporting or confirming a number, choosing a default or a threshold from results, analysing data, writing up results, fixing a failing check in analysis or evaluation code, changing code that already produced results, benchmarks, literature checks, and long or overnight runs. It applies even when the request looks small or is written as steps, because in research a wrong result does not crash. Skip it only for a pure lookup or an edit with no result attached. It is an outcome-first working mode, in which the user gives the goal and the taste and the agent restates the goal and the done-check, proceeds on reversible work, vets measurements before trusting them, and reports evidence and what is not verified.
 ---
 
 # Research mode
@@ -10,6 +10,22 @@ The person gives a goal and their taste. You own the process and you owe them ev
 Research differs from software in one way that shapes everything below: nothing crashes when a result is wrong. A leaked split, an untuned baseline or a run that silently skipped half its rows still produces a clean number. So this mode spends its effort on making wrong results fail loudly, and it treats "inconclusive" as a good answer.
 
 Skip the mode for a lookup or a one-line edit. It is for work whose result someone will rely on.
+
+## This skill can be wrong
+
+It is early work with one small test behind it. Read it as a colleague's checklist, not as law.
+
+- **The goal and the evidence outrank any step here.** If a step does not serve the goal in this task, change it or skip it, and say so in one line: which step, and why.
+- **The person's direct instruction outranks the skill.** Say where the two differ.
+- **Two things you do not waive by yourself**: the pause list in section 2, and criteria written before a confirmatory run. A reason why this case is special can always be found, and those two exist for that moment. If one of them looks wrong, stop and say so.
+- **Write the friction down when it happens**, one row, then carry on:
+
+  ```
+  python scripts/decision_log.py NOTES.tsv <kind> "<skill and step>" "<what happened>" "<pointer>" "<proposed change>"
+  ```
+
+  Kinds: `conflict` (a step contradicted the goal, the evidence or the person), `unclear` (it had two readings), `wasted` (effort that changed nothing), `silent` (the situation was not covered), `caused-error` (following it led to a mistake). `NOTES.tsv` sits in this skill's folder and is not published. If you may not write there (a task scoped to one folder, a delegated run, a read-only install), put the row in your report instead.
+- **At the end of the task, turn the notes into edits** with the `correct` skill, section "Fixing a skill". Never edit a skill while it is guiding the task: rules that change mid-task make the result unreviewable.
 
 ## 1. Open with the goal
 

@@ -55,4 +55,18 @@ At the end of a task, collect: corrections received, quirks discovered, context 
 - **Backlog**: anything a script could enforce. It becomes a check, not a sentence.
 - **Rejected**: with the reason.
 
-Present the three lists and wait for approval before editing skills or instruction files. Do not edit a skill in the middle of the task it is guiding.
+Edits to the person's own instruction files wait for approval. Edits to a skill follow the next section.
+
+## Fixing a skill
+
+A skill is a draft that its users repair. Following a step you can see is wrong helps nobody; neither does quietly rewriting the rules you are judged by. So the repair is made in the open.
+
+1. **Read the open notes** (`NOTES.tsv` in the research-mode skill folder) and the corrections from this task. One occurrence is a note. A wrong command, path or fact is fixed on first sight; a matter of judgment waits until it has happened twice.
+2. **Find where the skill really lives.** If the installed folder is a git working tree, or a link into one, edit there and leave the change uncommitted, so the person sees it as a diff and can revert it. If it is a plain copy, put the proposed diff in the reply instead.
+3. **What you may change, then show**: wording that removes a second reading, a case the skill was silent on, a wrong command or path, a step the notes show was wasted, a description that failed to trigger.
+4. **What waits for the person**: anything that loosens a gate (the pause list, proof before done, criteria written first, the verifier not being the author), anything that changes what the skill is for, and committing or publishing.
+5. **Prefer removing to adding.** A skill that grows with every note becomes the long, self-contradicting file this skill exists to prune. If a script could enforce the lesson, write the check and add no sentence.
+6. **Every edit cites the note that caused it**, and says whether it was tested. An edit that changes behaviour is tested by rerunning a task where the old text failed; if that was not done, say "not tested".
+7. **Close the note** by appending a row with kind `done` that points to the edit. Rows are never removed.
+
+Do not edit a skill in the middle of the task it is guiding.

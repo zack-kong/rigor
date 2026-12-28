@@ -4,6 +4,8 @@
 
 [English](README.md)
 
+> **状态：早期开发（0.1）。** 这些技能都是草稿，而且它们自己也这样告诉智能体：某一步不符合目标时要说出来、记下来，任务结束时把技能改掉，而不是盲目照做。内容会变。
+
 ## 为什么做这个
 
 写软件的智能体有安全网：类型、测试、CI。代码错了，总有东西变红。科研没有这张网。数据泄漏、没调过的基线、悄悄跳过失败样本的评测脚本，照样会输出一个漂亮的数字，然后这个数字被写进论文。
@@ -29,6 +31,15 @@ cp -r rigor/plugins/rigor/skills/* ~/.claude/skills/
 ```
 
 技能都是普通的 `SKILL.md` 文件夹，能读这种格式的智能体工具都可以用。技能正文是英文。
+
+如果你想让技能边用边改进，不要拷贝，而是把克隆下来的目录链接过去。这样智能体对技能的修补会以未提交的 `git diff` 出现，你可以看、可以留、可以撤：
+
+```
+# macOS / Linux
+for s in rigor/plugins/rigor/skills/*; do ln -s "$PWD/$s" ~/.claude/skills/; done
+# Windows (PowerShell)
+Get-ChildItem rigor\plugins\rigor\skills | % { New-Item -ItemType Junction -Path "$HOME\.claude\skills\$($_.Name)" -Target $_.FullName }
+```
 
 ## 开始用
 
@@ -82,6 +93,8 @@ cp -r rigor/plugins/rigor/skills/* ~/.claude/skills/
 - **局限**：只测了一个模型；任务很短；任务和评分都出自作者；而且对照组所在的环境里已经加载了作者自己的说明文件。
 
 判读标准、任务、评分脚本、每一条回复和完整说明都在 [evals/](evals/RESULTS.md)。如果你有一个"现在的模型不靠这类脚手架就会做错"的任务，请发给我们。
+
+**它会自己触发吗？** 用最初的描述，从不触发：6 个没有点名它的科研请求里 0 次。把描述改成直接说明"什么时候用"之后是 6/6，而且遇到单纯的查询不会触发。样本很小，只改写过一次；细节和局限见 [evals/TRIGGER.md](evals/TRIGGER.md)。
 
 ## 它不是什么
 

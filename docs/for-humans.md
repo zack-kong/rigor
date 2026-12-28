@@ -62,6 +62,12 @@ Ask the agent to convince you that the effect is the cause and not an artifact, 
 
 Start with these skills and nothing else. Add a rule only when a failure has happened twice, and then prefer a check to a sentence. Every few weeks run `correct` on your instruction files: they grow, and long files contradict themselves.
 
+## The skills are drafts
+
+They will be wrong in places. The agent is told to deviate when a step does not serve your goal, to say so in one line, to note it in `NOTES.tsv`, and to repair the skill at the end of the task. Small repairs (an ambiguity, a missing case, a wrong command) it makes and shows you. Anything that loosens a gate waits for you. If you installed by linking a clone, every repair is a `git diff`.
+
+Your part: when the agent says it deviated, read the one line. When it shows a skill diff, keep it or revert it. That is taste, and it is the cheapest review you will do all day.
+
 ## When not to use it
 
 A lookup, a one-line edit, a throwaway plot. The mode costs tokens and time; spend them where a wrong result would be expensive.

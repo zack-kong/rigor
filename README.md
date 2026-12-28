@@ -4,6 +4,8 @@ Agent skills for research: experiments, simulations, model evaluation, data anal
 
 [中文说明](README.zh-CN.md)
 
+> **Status: early development (0.1).** The skills are drafts. They tell the agent to treat them that way: to say so when a step does not serve the goal, to note it, and to repair the skill at the end of the task instead of following it blindly. Expect them to change.
+
 ## Why
 
 Software agents have a safety net: types, tests, CI. When the code is wrong, something turns red. Research has no such net. A leaked split, an untuned baseline, or an evaluation that silently skipped its failures still prints a clean number, and the number goes in the paper.
@@ -29,6 +31,15 @@ cp -r rigor/plugins/rigor/skills/* ~/.claude/skills/
 ```
 
 The skills are plain `SKILL.md` folders, so any agent tool that reads that format can use them.
+
+If you want the skills to improve while you use them, link the clone instead of copying it. The agent's repairs then show up as an uncommitted `git diff` that you can read, keep or revert:
+
+```
+# macOS / Linux
+for s in rigor/plugins/rigor/skills/*; do ln -s "$PWD/$s" ~/.claude/skills/; done
+# Windows (PowerShell)
+Get-ChildItem rigor\plugins\rigor\skills | % { New-Item -ItemType Junction -Path "$HOME\.claude\skills\$($_.Name)" -Target $_.FullName }
+```
 
 ## Start
 
@@ -82,6 +93,8 @@ We ran one small comparison: the same agent (Claude Sonnet) on six short tasks, 
 - **Caveats**: one model, short tasks, author-written and author-scored, and a baseline that already had the author's own instruction files loaded.
 
 Plans, tasks, scoring script, every reply and the full write-up are in [evals/](evals/RESULTS.md). If you have a task where a current model fails without this kind of scaffolding, please send it.
+
+**Does it trigger by itself?** With the first description, never: 0 of 6 research requests that did not name it. After the description was rewritten to say plainly when to use it, 6 of 6, and it stayed out of a lookup. Small numbers, one rewrite; details and limits in [evals/TRIGGER.md](evals/TRIGGER.md).
 
 ## What this is not
 
