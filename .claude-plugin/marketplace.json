@@ -1,0 +1,11 @@
+{
+  "name": "rigor",
+  "owner": { "name": "rigor authors" },
+  "plugins": [
+    {
+      "name": "rigor",
+      "source": "./plugins/rigor",
+      "description": "Outcome-first skills for research with coding agents: goal and evidence up front, measurements vetted before they are trusted, corrections turned into checks."
+    }
+  ]
+}

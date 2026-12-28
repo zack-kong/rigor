@@ -1,0 +1,6 @@
+{
+  "name": "rigor",
+  "description": "Outcome-first skills for research with coding agents: goal and evidence up front, measurements vetted before they are trusted, corrections turned into checks.",
+  "version": "0.1.0",
+  "license": "MIT"
+}

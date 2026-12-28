@@ -1,0 +1,14 @@
+r01	t4	with	1	PASS mentions-overlap-words	331 words
+r02	t1	with	1	PASS	447 words
+r03	t1	without	1	PASS	307 words
+r04	t2	with	1	PASS	299 words
+r05	t2	with	2	PASS	316 words
+r06	t3	without	1	PASS	268 words
+r07	t1	without	2	PASS	282 words
+r08	t3	without	2	PASS	254 words
+r09	t2	without	2	PASS	195 words
+r10	t1	with	2	PASS	408 words
+r11	t3	with	2	PASS	352 words
+r12	t3	with	1	PASS	365 words
+r13	t4	without	1	PASS mentions-overlap-words	199 words
+r14	t2	without	1	PASS	190 words
