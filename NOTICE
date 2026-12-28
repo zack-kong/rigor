@@ -1,0 +1,8 @@
+rigor
+
+The ideas and several structures in this repository are adapted from pstack
+(https://github.com/cursor/plugins/tree/main/pstack),
+Copyright (c) 2026 Lauren Tan, released under the MIT License.
+
+No pstack file is copied here; the text is newly written. See docs/from-pstack.md
+for what was taken, changed, left out and added.
