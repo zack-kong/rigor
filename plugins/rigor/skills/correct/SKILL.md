@@ -5,12 +5,12 @@ description: Turn a repeated mistake or correction into structure or an automati
 
 # Correct
 
-Nothing fails when an agent skips a written rule. So a correction answered with one more rule tends to recur, and the instruction file grows until its rules contradict each other. Fix each class of mistake at the lowest layer that enforces it.
+Nothing fails when an agent skips a written rule. So a correction answered with one more rule tends to recur, and the instruction file grows until its rules contradict each other. Start at the wide top of the inverted pyramid. Fix each class of mistake at the first layer that can enforce the intended behavior.
 
 ## The layers
 
-1. **Structure**: the mistake has no place to happen (one run entry point, one source of truth, default-off options).
-2. **Automatic check**: the mistake fails loudly (an assert, a ledger that refuses reuse, a regression comparison, a read-only file).
+1. **Structure**: locate existing callers, shared code and tests. Give the invariant one owner. Reuse that path or repair its boundary so the mistake cannot happen.
+2. **Automatic check**: reject violations through types, lint, tests or a runtime gate. Make the failure identify the violated constraint.
 3. **Verification**: a run reveals it every time (a recompute, a noise floor, a null baseline).
 4. **Written rule**: only for judgment that cannot be checked.
 5. **Human review**: of evidence, last.
@@ -25,7 +25,7 @@ Examples for research are in the research-mode skill's `references/pyramid.md`.
 4. Record the rule next to what enforces it. A rule with an enforcer leaves the prose.
 5. An exception to a rule carries a reason, an expiry date and the person's approval.
 
-Repository fixes (a check, a script, a test) are reversible: make them and report. Edits to the person's own instruction files wait for their go-ahead, shown as a diff.
+Repository fixes (a check, a script, a test) are reversible: make them and report. Changes to personal instructions require authorization. Show the diff when asking.
 
 ## Auditing an instruction file
 
@@ -55,18 +55,19 @@ At the end of a task, collect: corrections received, quirks discovered, context 
 - **Backlog**: anything a script could enforce. It becomes a check, not a sentence.
 - **Rejected**: with the reason.
 
-Edits to the person's own instruction files wait for approval. Edits to a skill follow the next section.
+Only edit personal instructions within explicit authorization. Edits to a skill follow the next section.
 
 ## Fixing a skill
 
 A skill is a draft that its users repair. Following a step you can see is wrong helps nobody; neither does quietly rewriting the rules you are judged by. So the repair is made in the open.
 
 1. **Read the open notes** (`NOTES.tsv` in the research-mode skill folder) and the corrections from this task. One occurrence is a note. A wrong command, path or fact is fixed on first sight; a matter of judgment waits until it has happened twice.
-2. **Find where the skill really lives.** If the installed folder is a git working tree, or a link into one, edit there and leave the change uncommitted, so the person sees it as a diff and can revert it. If it is a plain copy, put the proposed diff in the reply instead.
+2. **Find where the skill really lives.** Resolve links to the source checkout. Check its remote, branch and working changes. Prefer editing the maintained source over patching an installed copy. If only a copy is available, propose a diff.
 3. **What you may change, then show**: wording that removes a second reading, a case the skill was silent on, a wrong command or path, a step the notes show was wasted, a description that failed to trigger.
-4. **What waits for the person**: anything that loosens a gate (the pause list, proof before done, criteria written first, the verifier not being the author), anything that changes what the skill is for, and committing or publishing.
+4. **What waits for the person**: anything that loosens a gate (the pause list, proof before done, criteria written first, the verifier not being the author), anything that changes what the skill is for, and any commit or publication without explicit authorization.
 5. **Prefer removing to adding.** A skill that grows with every note becomes the long, self-contradicting file this skill exists to prune. If a script could enforce the lesson, write the check and add no sentence.
 6. **Every edit cites the note that caused it**, and says whether it was tested. An edit that changes behaviour is tested by rerunning a task where the old text failed; if that was not done, say "not tested".
-7. **Close the note** by appending a row with kind `done` that points to the edit. Rows are never removed.
+7. **Publish within scope** only when authorized for this repository. Use the repository’s branch and PR conventions. Stage only the intended files. Explain the observed failure, why the change helps, before/after checks and limitations. Keep personal logs and private examples out of the commit. Verify the remote revision. Leave merging to the maintainer unless separately requested.
+8. **Close the note** by appending a row with kind `done` that points to the edit. Rows are never removed.
 
 Do not edit a skill in the middle of the task it is guiding.

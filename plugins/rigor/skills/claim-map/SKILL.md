@@ -5,13 +5,13 @@ description: Create or refresh a project-local skill that lets any agent reprodu
 
 # Claim map
 
-Verification is slow when it waits on a person who remembers how to run things. This skill writes that knowledge into the project once, proves it works, and keeps it current. The output is a project-local skill at `.claude/skills/verify/` plus one file per claim.
+Verification is slow when it waits on a person who remembers how to run things. This skill writes that knowledge into the project once, proves it works, and keeps it current. For setup, produce a project-local verification skill plus one file per claim. For a read-only audit, use existing entry points and report gaps without creating files.
 
 Interview the repository, not the person: read the run scripts, the environment files, the results directories and the paper draft. Ask only what the files cannot answer.
 
 ## Part 1: the verify skill
 
-Write `.claude/skills/verify/SKILL.md` with five sections. Use real commands from this project.
+Reuse the project’s existing verification skill, scripts and tests first. For a new skill use `.agents/skills/verify/SKILL.md` in Codex or `.claude/skills/verify/SKILL.md` in Claude Code. If both clients are in use, maintain one source and link to it from the other discovery directory. Use real commands from this project in five sections.
 
 | Section | Content |
 |---|---|

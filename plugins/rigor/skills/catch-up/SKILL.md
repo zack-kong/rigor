@@ -5,7 +5,7 @@ description: Bring the user up to date after they have been away from a session,
 
 # Catch-up
 
-The person was away. They want to know what waits on them and what came of what they asked, and they should be able to act on this one reply. This turn is read-only: start no new work.
+The person was away. They want to know what waits on them and what came of what they asked, and they should be able to act on this one reply. Keep a status-only request read-only. If the person also asks to continue, or authorized work is already running, give the update and continue that work.
 
 ## First, recheck
 

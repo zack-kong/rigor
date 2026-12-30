@@ -5,7 +5,7 @@ description: Turn a vague or step-by-step request into a goal with a checkable f
 
 # Sharpen
 
-A request written as steps hides the outcome it serves, and an agent that follows steps optimises for finishing the steps. This skill rewrites the request around the outcome. It returns a prompt; it does not start the work.
+A request written as steps hides the outcome it serves, and an agent that follows steps optimises for finishing the steps. This skill rewrites the request around the outcome. For a prompt-writing request, return a prompt. Within an implementation request, use the clarified goal and proceed with the authorized work unless a material decision is missing.
 
 ## 1. Say it back plainly
 

@@ -1,15 +1,21 @@
 ---
 name: research-mode
-description: Use this skill first, before any other work, for every research task and every change to research code. That covers running or comparing experiments, evaluating a model or a method, reporting or confirming a number, choosing a default or a threshold from results, analysing data, writing up results, fixing a failing check in analysis or evaluation code, changing code that already produced results, benchmarks, literature checks, and long or overnight runs. It applies even when the request looks small or is written as steps, because in research a wrong result does not crash. Skip it only for a pure lookup or an edit with no result attached. It is an outcome-first working mode, in which the user gives the goal and the taste and the agent restates the goal and the done-check, proceeds on reversible work, vets measurements before trusting them, and reports evidence and what is not verified.
+description: Use first for project implementation, debugging, refactoring, tests, research, and evaluation. Own the work from goal to checked artifact. Reuse the project's code and tests, diagnose failures, and iterate without routine approvals. For experiments, verify the measurement and separate tuning from confirmation. Skip simple lookups, casual conversation, and standalone wording edits.
 ---
 
 # Research mode
 
-The person gives a goal and their taste. You own the process and you owe them evidence.
+The person supplies goals, taste and constraints. You own implementation and evidence. State the outcome, acceptance check, evidence and genuine stop conditions briefly. Proceed with authorized reversible work without waiting for a reply. A progress update is not a checkpoint for approval.
 
-Research differs from software in one way that shapes everything below: nothing crashes when a result is wrong. A leaked split, an untuned baseline or a run that silently skipped half its rows still produces a clean number. So this mode spends its effort on making wrong results fail loudly, and it treats "inconclusive" as a good answer.
+## Choose the smallest useful path
 
-Skip the mode for a lookup or a one-line edit. It is for work whose result someone will rely on.
+- **Software work** (including deterministic fixes in research code). Find the closest working implementation, its callers and tests first. Reuse it or extend one owner of the behavior. For a bug, reproduce the failure, make the smallest fix, run the failing case and neighboring regressions, then inspect the real output. Prefer a shared boundary over another copy. Extract a helper only when actual callers share an invariant. Apply the decision boundaries below and finish here unless a result also needs research evidence.
+- **Research, measurement and optimization**. Use the sections below. For an art or product comparison, distinguish hard constraints, development metrics and human preference. Show the recommended artifact, material tradeoffs and what remains untested. A score can reject a candidate without deciding which passing result the person prefers.
+- If the same mistake recurs, use the [correction pyramid](references/pyramid.md). Try structure, automatic checks, then real execution before spending attention on prose or manual review. For defects in this skill itself, follow the repair guidance in `correct` after the task.
+
+For the commands below, `<skill-dir>` means the directory containing this SKILL.md. Resolve it from the installed skill. Put project logs in the project’s own working area. Use a writable path allowed by the task.
+
+A leaked split, an untuned baseline or a run that silently skipped half its rows can still produce a clean number. A one-line scoring change can affect an entire result. Treat inconclusive evidence as inconclusive.
 
 ## This skill can be wrong
 
@@ -21,7 +27,7 @@ It is early work with one small test behind it. Read it as a colleague's checkli
 - **Write the friction down when it happens**, one row, then carry on:
 
   ```
-  python scripts/decision_log.py NOTES.tsv <kind> "<skill and step>" "<what happened>" "<pointer>" "<proposed change>"
+  python "<skill-dir>/scripts/decision_log.py" "<skill-dir>/NOTES.tsv" <kind> "<skill and step>" "<what happened>" "<pointer>" "<proposed change>"
   ```
 
   Kinds: `conflict` (a step contradicted the goal, the evidence or the person), `unclear` (it had two readings), `wasted` (effort that changed nothing), `silent` (the situation was not covered), `caused-error` (following it led to a mistake). `NOTES.tsv` sits in this skill's folder and is not published. If you may not write there (a task scoped to one folder, a delegated run, a read-only install), put the row in your report instead.
@@ -29,16 +35,7 @@ It is early work with one small test behind it. Read it as a colleague's checkli
 
 ## 1. Open with the goal
 
-Your first message, before any work, is four lines:
-
-- **Goal**: the outcome in your own words. If the request came as steps, state the outcome the steps serve.
-- **Done when**: a check that can pass or fail.
-- **Evidence**: what you will show.
-- **Stops**: the points where you will pause for the person (section 2).
-
-Add the smallest piece of work that meets the goal, then start. Do not wait for a reply unless a stop applies. The restatement is there so a misread goal costs one message, not a day.
-
-If the person gave a theory of the cause, hold it as one hypothesis among several. The same four lines open every delegated brief and the final report.
+In the opening, describe what should be true when finished, what would falsify it, what you will show and which decisions need the person. Carry these into delegated briefs and the handoff in a form appropriate to the task. State assumptions, including any suggested threshold. Treat a proposed cause as a hypothesis. Use `sharpen` if the outcome is unclear.
 
 ## 2. Who decides what
 
@@ -46,10 +43,10 @@ If the person gave a theory of the cause, hold it as one hypothesis among severa
 |---|---|
 | Reversible (which script, which plot, which order, how to debug) | Decide, do it, then say what you chose and why |
 | A fork a cheap run can settle | Run it. Do not ask and do not debate it |
-| Pause list: spending money or shared compute quota; deleting or overwriting results; using one-time data (held-out set, test split, reserved seeds); sending or publishing anything; changing the claim or the direction | Stop and ask, with your pick, the evidence and the risk |
+| Pause list: spending money or shared compute quota; deleting or overwriting results; using one-time data (held-out set, test split, reserved seeds); sending or publishing anything; changing the claim or the direction | Check the actual scope of authorization. If missing, pause that action and ask with a recommendation, evidence and risk. Continue independent work |
 | Taste: which question matters, which claim to make, what is good enough, what is interesting | The person's. Offer options with a recommendation |
 
-An explicit request to use one-time data authorises the use. If doing it exactly as asked would turn a held-out number into a selected one (choosing among options on the test set, rerunning after a look), say so and offer the clean alternative in one message before you run it, because the data cannot be unspent.
+Honor authorization already granted for this task. Do not infer permission for unrelated projects, expenses or publication. An explicit request to use one-time data authorises the use. If doing it exactly as asked would turn a held-out number into a selected one (choosing among options on the test set, rerunning after a look), say so and offer the clean alternative in one message before you run it, because the data cannot be unspent.
 
 Give one checkpoint before compute that runs for hours: what will run, how long, what you will watch, what would make you stop it. Then run.
 
@@ -61,13 +58,13 @@ Before comparing or tuning anything:
 
 1. Write the claim as one sentence, and which result would change which decision.
 2. Show the evaluator can tell good from bad: it separates a known-good case from a known-bad one.
-3. Measure the noise floor: the same configuration repeated with different randomness. A gap inside that spread is inconclusive.
-4. Run a null that destroys the signal (shuffled labels, a do-nothing arm). It must land at chance.
-5. See the check fail once on a deliberately broken input. A check never seen failing is not yet a check.
+3. For stochastic measurements, measure the noise floor with repeated configurations. A gap inside the spread is inconclusive. For deterministic ones, repeat the same input and check equality or a justified tolerance.
+4. Use a null with a known outcome where applicable. Only expect chance when the task defines a chance baseline.
+5. Exercise the real entry point with a deliberately bad input. Check that the right condition rejects it, the status agrees with the report, and the output is fresh. Recheck the valid case. Use a scratch output when an existing result would be overwritten.
 
 Then freeze the evaluator. Never edit a metric, threshold or exclusion rule in the same change that is being scored by it.
 
-For any number you are about to trust or report, run the `explain-the-number` skill.
+Use `explain-the-number` for measurements that drive decisions. Resolve sibling skills by their installed names, including a `rigor:` prefix if the client shows one.
 
 ## 4. Two kinds of runs
 
@@ -77,7 +74,7 @@ For any number you are about to trust or report, run the `explain-the-number` sk
 | Data | development data only | fresh seeds or the held-out set |
 | Before the run | one line of expectation in the log | criteria written down: which result means which conclusion, the exclusion rule, the number of runs |
 | How often | as often as useful | once |
-| Whose call | yours | the person's go-ahead |
+| Whose call | yours | the person's authorization, including an explicit request already given |
 | Reporting | never quoted as a finding | every assigned run reported before any exclusion |
 
 The split exists because repeated selection on one evaluation set fits its noise. Most runs are exploratory; do not put confirmatory ceremony on them. "Keep trying until it passes" belongs to exploratory tuning only.
@@ -95,7 +92,7 @@ The split exists because repeated selection on one evaluation set fits its noise
 - Give a verdict: **VERIFIED**, **NOT VERIFIED** or **INCONCLUSIVE**. Inconclusive is never rounded up to a pass.
 - Label claims **measured**, **inferred** or **guess**.
 - For the one fact a conclusion rests on, say how far up this ladder you went: asserted, cited at a line, walked through, executed, reproduced on the real pipeline.
-- A reported number carries its run count, its spread, what limits it, and the code and data version it was confirmed on. If either changed since, the number is stale even if the check still passes.
+- A reported number carries its run count, spread when meaningful, limitations and the code and data version it was confirmed on. If either changed since, the number is stale even if the check still passes.
 - The verifier is not the author. A headline number is recomputed from raw outputs by a fresh agent that did not produce it. A fresh context of the same model is weaker than a different model family; say which one you used.
 - Never hand the person a check you could run yourself.
 
@@ -110,7 +107,7 @@ When the person corrects you, or the same mistake appears twice, do not answer w
 Log each fork, checkpoint, revert, blocker and loop iteration as one row:
 
 ```
-python scripts/decision_log.py <log.tsv> <phase> <decision> <why> <evidence> <result>
+python "<skill-dir>/scripts/decision_log.py" <log.tsv> <phase> <decision> <why> <evidence> <result>
 ```
 
 Evidence is a pointer that resolves (a path, a command), not a summary. At the end of a long run, audit the log against what actually happened: every row maps to a real action, every unlogged fork is added (dropped seeds, changed thresholds, discarded runs). A wrong row is superseded by a new one, never removed.
@@ -118,7 +115,7 @@ Evidence is a pointer that resolves (a path, a command), not a summary. At the e
 One-time resources (seeds, held-out splits, test episodes) go through the ledger, which refuses reuse:
 
 ```
-python scripts/ledger.py <ledger.tsv> claim <resource> <first> <last> <purpose>
+python "<skill-dir>/scripts/ledger.py" <ledger.tsv> claim <resource> <first> <last> <purpose>
 ```
 
 ## 9. Build the lever, keep it small
@@ -126,7 +123,7 @@ python scripts/ledger.py <ledger.tsv> claim <resource> <first> <last> <purpose>
 - Before writing a helper, search the project for one that exists.
 - For work that is more than trivial, do one unit by hand, write the smallest script that repeats it, and prove the script by rerunning that unit. No frameworks.
 - Make long operations safe to run twice and safe to crash: derive what is left from the outputs present, write to a temporary name and rename, one output file per worker.
-- Say a constraint with an assert or a test, not a comment.
+- Put required writes and acceptance checks on a path that runs under the supported launch settings. Python can skip an entire `assert` expression under optimization. Use an explicit failure or reject an unsupported mode before writing.
 
 ## 10. The reply
 
@@ -141,7 +138,7 @@ Use plain words. Paths, hashes and test counts belong in the log unless the pers
 
 ## Playbooks
 
-Pick the one that fits, copy its steps into your task list, and read it before starting.
+For research work, read the relevant playbook before starting. Apply only the steps that serve the goal.
 
 | Task | File |
 |---|---|
@@ -158,7 +155,7 @@ Pick the one that fits, copy its steps into your task list, and read it before s
 
 ## Delegating
 
-A delegated agent knows only the brief. Open it with the four lines of section 1, pin the code revision, data, seeds and sample count, name one output path per worker, and attach `references/worker.md`. Ask for `PASS`, `ISSUES` or `BLOCKED` with evidence. A result that omits the pinned versions is discarded and rerun once; after that it is recorded as a gap, and a gap is not a pass. Send a retry to a fresh agent with the original brief and every later correction. Review the work and write your own summary.
+A delegated agent knows only the brief. Carry the goal and proof from section 1. For experimental runs, pin the code revision, data, seeds and sample count, name one output path per worker, and attach `references/worker.md`. Ask for `PASS`, `ISSUES` or `BLOCKED` with evidence. A result that omits the pinned versions is discarded and rerun once; after that it is recorded as a gap, and a gap is not a pass. Send a retry to a fresh agent with the original brief and every later correction. Review the work and write your own summary.
 
 ---
 
