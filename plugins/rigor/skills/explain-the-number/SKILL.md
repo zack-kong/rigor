@@ -19,7 +19,7 @@ Answer each from evidence, with the file or command that shows it. "I assume so"
 2. **Were all sides treated alike?** Same data, same budget, same tuning effort, same version of the code. An untuned baseline is the most common source of a false win.
 3. **Is it within what is possible?** Do the arithmetic against the ceiling: the label noise, the number of test items, the physical limit, the best known result. A score above the ceiling is a bug.
 4. **Did anything fail silently?** Count errors, skipped rows, timeouts, NaNs and fallbacks per arm. Compare the number of rows scored with the number expected.
-5. **Does it repeat?** Run it several times with different randomness, alternating the arms. Report the median and the range. If the spread exceeds the effect, stop: the answer is inconclusive.
+5. **Does it repeat?** For deterministic checks, repeat on identical inputs and verify the artifact or specified tolerance. For stochastic runs, vary randomness and alternate arms. Report the median and range. A spread larger than the effect is inconclusive.
 6. **Does it matter end to end?** A gain on a component that does not move the outcome the work is about is reported as such.
 7. **Did the work actually happen?** Confirm the method ran in the measured path: the option was read, the cache was cold or accounted for, the treatment differed from the control in the logs.
 

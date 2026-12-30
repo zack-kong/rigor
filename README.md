@@ -1,6 +1,6 @@
-# rigor: agent skills for research in Claude Code
+# rigor: agent skills for research in Claude Code and Codex
 
-**rigor is an open-source pack of agent skills for research**, for Claude Code and any agent tool that reads `SKILL.md` folders. It covers experiments, simulations, model evaluation, data analysis, and the code behind them. It adapts [pstack](https://github.com/cursor/plugins/tree/main/pstack), which was written for software engineering, to research work. You give the goal and your taste. The agent owns the process and owes you evidence.
+**rigor is an open-source pack of agent skills for research**, for Claude Code, Codex and any agent tool that reads `SKILL.md` folders. It covers experiments, simulations, model evaluation, data analysis, and the code behind them. It adapts [pstack](https://github.com/cursor/plugins/tree/main/pstack), which was written for software engineering, to research work. You give the goal and your taste. The agent owns the process and owes you evidence.
 
 [中文说明](README.zh-CN.md)
 
@@ -13,6 +13,28 @@ Software agents have a safety net: types, tests, CI. When the code is wrong, som
 Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack) makes a strong case for how to work with coding agents: state the outcome instead of the steps, let the agent proceed on anything reversible, turn every repeated correction into a check instead of another written rule, and review evidence instead of process. pstack is written for software engineering. This pack rewrites those ideas for research and adds what research needs and software rarely does: exploratory versus confirmatory runs, one-time data, noise floors, stale results, literature checks.
 
 It is a small pack on purpose. Seven skills, ten playbooks, two scripts.
+
+## Use the same skills in Codex
+
+Codex [discovers skills](https://developers.openai.com/codex/skills/) in `~/.agents/skills` for your account or `.agents/skills` for a single repository. From a trusted checkout of rigor, link the seven directories under `plugins/rigor/skills`. Keep the source checkout in place. Review branch changes there since they affect every linked client. Leave any existing installation intact.
+
+On Windows, run from the checkout root in PowerShell.
+
+```powershell
+$dest = Join-Path $HOME '.agents/skills'
+New-Item -ItemType Directory -Force -Path $dest | Out-Null
+Get-ChildItem -Directory plugins/rigor/skills | ForEach-Object {
+    $link = Join-Path $dest $_.Name
+    if (Test-Path -LiteralPath $link) { Write-Warning "Already installed: $link" }
+    else { New-Item -ItemType Junction -Path $link -Target $_.FullName }
+}
+```
+
+For macOS or Linux, use symbolic links to the same directories. Open a new session to check discovery. For an explicit project default, add this short routing instruction to your existing `AGENTS.md` at the desired scope.
+
+> Use `rigor:research-mode` (or `research-mode` if unqualified) for substantive implementation, debugging and evaluation. Reuse existing project code and tests. Continue authorized work through verification. Use `correct` for recurring mistakes. Skip this workflow for simple lookups.
+
+Run `python evals/check_codex.py . /path/to/project` with the Codex CLI available. It checks that each skill is enabled exactly once and resolves to this checkout in every requested directory. It sends no model request. For a separate behavior check, start a fresh chat and ask to verify an existing result against a failing case without naming a skill. Check which file was actually read. See [Codex checks](evals/CODEX.md).
 
 ## Install the research skills in Claude Code
 
@@ -109,10 +131,10 @@ Plans, tasks, scoring script, every reply and the full write-up are in [evals/](
 A set of seven agent skills, ten playbooks and two scripts that tell an AI coding agent how to do research work: state the goal and the finish check, proceed on reversible work, vet a measurement before trusting it, and report evidence together with what was not verified. It is MIT licensed.
 
 **How is rigor different from pstack?**
-pstack is written for software engineering. rigor rewrites the same ideas for research and adds what research needs and software rarely does: exploratory versus confirmatory runs, one-time data such as held-out test sets and seeds, noise floors, stale results and literature checks. It is not a replacement for pstack. If you write software, use the original.
+pstack is written for software engineering. rigor rewrites the same ideas for research and adds what research needs and software rarely does: exploratory versus confirmatory runs, one-time data such as held-out test sets and seeds, noise floors, stale results and literature checks. The lightweight coding path covers implementation and regressions. For the full software engineering toolkit see pstack.
 
 **Which tools does it work with?**
-It installs as a Claude Code plugin, or by copying the skill folders into `~/.claude/skills/`. The skills are plain `SKILL.md` folders, so any agent tool that reads that format can use them. It has not been validated across models or tools.
+It installs as a Claude Code plugin, or by copying the skill folders into `~/.claude/skills/`. The skills are plain `SKILL.md` folders, so any agent tool that reads that format can use them. The [Codex checks](evals/CODEX.md) cover discovery and a local trial. They do not establish a benefit across models.
 
 **Does it make an agent's results more reliable?**
 On our one small comparison, not measurably. Across 22 runs on six short tasks, the agent without the pack caught every planted problem (silently skipped failures, a gap inside the noise, train/test leakage), and so did the agent with it. What changed was the report: with the pack, 7 of 11 replies stated an explicit verdict and 9 of 11 listed what was not verified, against none without it, at a cost of about 8,000 more tokens and 18 more seconds per task. Long unattended runs and work across sessions, which most of the pack is for, were not tested.

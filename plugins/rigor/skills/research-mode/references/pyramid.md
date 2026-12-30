@@ -1,6 +1,6 @@
 # The correction pyramid, for research
 
-Source idea: Lauren Tan's inverted pyramid for agent-written code. Most effort goes to the deterministic layers at the wide base. Written rules are the thinnest layer, because nothing fails when an agent skips them. Human review comes last and looks at evidence.
+Source idea: Lauren Tan's inverted pyramid for agent-written code. Most effort goes to the deterministic layers at the wide top. Written rules are the thinnest layer, because nothing fails when an agent skips them. Human review comes last and looks at evidence.
 
 When a mistake has happened twice, it is a class. Fix the class at the first layer below that works, and say why a higher layer did not.
 
@@ -28,11 +28,11 @@ If the wrong thing can still be written, make it stop the run with a message tha
 | Shape, device or dtype mismatch that still runs | Asserts at module boundaries |
 | A refactor that silently changes numbers | A regression command that compares arrays bit for bit against a stored reference |
 | Editing a frozen criteria file | The file is read-only; amendments are new dated files |
-| A crash reported as success | The wrapper returns the real exit code and counts the output files |
+| A crash or skipped check reported as success | Check the exit status, output freshness and agreement between the verdict and underlying measurements |
 | Analysis code that cannot detect its own failure | A test on synthetic data with a planted effect and a planted null |
 | Style and import errors | The linter, run on changed files |
 
-Prove each new check fails on a real past mistake before you rely on it.
+Prove each new check fails on a real past mistake before you rely on it. For example, if the contract limits edits to a mask, restrict writes at the compositor, test one changed pixel outside the mask, then reopen the exported artifact and compare it with the source.
 
 ## Layer 3. Verification on the real thing
 

@@ -5,7 +5,7 @@ description: Adversarial review of a result, an analysis, an experiment design o
 
 # Interrogate
 
-The author of a result is badly placed to find its flaw. This skill sends independent reviewers to break it and keeps only what they can demonstrate. It reports; it applies no fixes.
+The author of a result is badly placed to find its flaw. This skill sends independent reviewers to break it and keeps only what they can demonstrate. Keep the independent review read-only.
 
 ## 1. State the target
 
@@ -13,7 +13,7 @@ One sentence for the claim under attack, the artifacts that support it (code rev
 
 ## 2. Send adversaries
 
-Spawn two to four fresh agents. Each gets the claim and the artifacts, not your reasoning and not each other's findings. Give each a different line of attack, for example:
+Use fresh independent reviewers when available. If delegation is unavailable, run the attacks in a separate pass and disclose the lack of independent review. Each gets the claim and the artifacts, not your reasoning and not each other's findings. Give each a different line of attack, for example:
 
 - **Leakage and contamination**: overlap between splits by path, by content, by source; information from the test set in tuning, prompts or caches.
 - **Silent failure**: skipped rows, errors swallowed, fallbacks, stale outputs, code paths that never ran.
@@ -21,7 +21,7 @@ Spawn two to four fresh agents. Each gets the claim and the artifacts, not your 
 - **Statistics**: spread versus effect, selection on the evaluation set, number of comparisons, runs dropped after the fact.
 - **An alternative explanation**: a simpler cause that would produce the same number, and the run that tells them apart.
 
-If a second model family is available, use it for at least one reviewer. Otherwise say the review was same-family.
+Report the independence of the review, including any reviewers using the same model family.
 
 ## 3. A finding must be executed
 
@@ -38,4 +38,4 @@ Rerun every finding yourself. Keep it only if it reproduces. Do not accept a fin
 - **What was not attacked**, so silence is not read as a pass.
 - The verdict for the claim: VERIFIED, NOT VERIFIED or INCONCLUSIVE.
 
-Fixes are a separate task. A finding is never resolved by weakening the check that exposed it.
+For review only, stop after the report. When fixes were requested too, the lead preserves the failing case, repairs the cause, and reruns the same check. Never weaken a check to resolve a finding.
